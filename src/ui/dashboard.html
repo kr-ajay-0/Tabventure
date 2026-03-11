@@ -1,0 +1,121 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tabventure Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Tabventure Dashboard</p>
+          <h1>Browser Adventure Log</h1>
+          <p class="lead">
+            Privacy-first progression: everything stays in your browser.
+          </p>
+        </div>
+        <button id="refresh-state" type="button">Refresh</button>
+      </header>
+
+      <section class="panel stat-panel">
+        <h2>Lifetime Totals</h2>
+        <div id="totals-grid" class="totals-grid"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Levels</h2>
+        <div id="track-levels" class="track-levels"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Daily and Weekly</h2>
+        <div id="weekly-summary" class="weekly-summary"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Day</th>
+                <th>Visits</th>
+                <th>Domains</th>
+                <th>Active</th>
+                <th>Scroll</th>
+                <th>Engaged</th>
+                <th>XP</th>
+              </tr>
+            </thead>
+            <tbody id="daily-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Achievements</h2>
+        <p class="section-sub">Unlock badges across exploration, focus, and streaks.</p>
+        <div id="achievement-gallery" class="achievement-gallery"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Titles</h2>
+        <div class="title-controls">
+          <label for="title-select">Current title</label>
+          <select id="title-select"></select>
+          <label class="toggle-row" for="title-auto">
+            <input type="checkbox" id="title-auto" />
+            Auto-select dominant title
+          </label>
+        </div>
+        <p id="title-description" class="section-sub"></p>
+        <ul id="title-list" class="title-list"></ul>
+      </section>
+
+      <section class="panel settings-panel">
+        <h2>Settings</h2>
+        <div class="setting-row">
+          <label class="toggle-row" for="pause-toggle">
+            <input type="checkbox" id="pause-toggle" />
+            Pause tracking
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <label for="excluded-domain-input">Exclude domain</label>
+          <div class="inline-input-row">
+            <input id="excluded-domain-input" type="text" placeholder="example.com" />
+            <button id="add-excluded-domain" type="button">Add</button>
+          </div>
+          <ul id="excluded-domains-list" class="excluded-list"></ul>
+        </div>
+
+        <div class="setting-row">
+          <h3>Data Backup</h3>
+          <p>Create and restore local JSON backups of your Tabventure progress.</p>
+          <div class="backup-actions">
+            <button id="export-data" type="button">Export Data</button>
+            <button id="import-data" type="button">Import Data</button>
+          </div>
+          <input id="import-file" type="file" accept=".json,application/json" hidden />
+        </div>
+
+        <div class="setting-row danger-zone">
+          <h3>Reset</h3>
+          <p>Clear all stats, achievements, titles, and streaks.</p>
+          <button id="reset-stats" type="button">Reset All Progress</button>
+        </div>
+
+        <div class="setting-row privacy-copy">
+          <h3>Privacy</h3>
+          <p>
+            Tabventure stores only aggregate stats in <code>chrome.storage.local</code>.
+            No remote server, no analytics SDK, and no account data are used.
+          </p>
+        </div>
+      </section>
+
+      <p id="status" class="status"></p>
+    </div>
+
+    <script type="module" src="dashboard.js"></script>
+  </body>
+</html>

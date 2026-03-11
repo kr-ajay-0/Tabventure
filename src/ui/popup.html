@@ -1,0 +1,90 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tabventure</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup-shell">
+      <header class="popup-header">
+        <p class="eyebrow">Tabventure</p>
+        <h1 id="current-title">Rookie Adventurer</h1>
+        <p class="subtitle">Local-only browser progression</p>
+      </header>
+
+      <section class="level-panel">
+        <div class="level-row">
+          <span>Overall Level</span>
+          <strong id="overall-level">1</strong>
+        </div>
+        <div class="xp-meta">
+          <span id="xp-current">0 XP</span>
+          <span id="xp-next">120 XP</span>
+        </div>
+        <div class="xp-track">
+          <div id="xp-fill" class="xp-fill"></div>
+        </div>
+      </section>
+
+      <section class="track-panel">
+        <article>
+          <p>Explorer</p>
+          <strong id="explorer-level">Lv 1</strong>
+        </article>
+        <article>
+          <p>Diver</p>
+          <strong id="diver-level">Lv 1</strong>
+        </article>
+        <article>
+          <p>Focus</p>
+          <strong id="focus-level">Lv 1</strong>
+        </article>
+      </section>
+
+      <section class="stats-grid">
+        <article>
+          <p>Visits</p>
+          <strong id="visits">0</strong>
+        </article>
+        <article>
+          <p>Domains</p>
+          <strong id="domains">0</strong>
+        </article>
+        <article>
+          <p>Scroll</p>
+          <strong id="scroll">0 px</strong>
+        </article>
+        <article>
+          <p>Active</p>
+          <strong id="active-time">0m</strong>
+        </article>
+        <article>
+          <p>Engaged</p>
+          <strong id="engaged">0</strong>
+        </article>
+        <article>
+          <p>Streak</p>
+          <strong id="streak">0d</strong>
+        </article>
+      </section>
+
+      <section class="achievements-panel">
+        <div class="panel-heading">
+          <h2>Recent Achievements</h2>
+          <span id="achievement-count">0</span>
+        </div>
+        <ul id="recent-achievements" class="achievement-list"></ul>
+      </section>
+
+      <footer class="popup-footer">
+        <button id="open-dashboard" type="button">Open Dashboard</button>
+      </footer>
+
+      <p id="status" class="status"></p>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
